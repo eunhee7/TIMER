@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus — 집중 타이머</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-chip"><img src="logo.png" alt="로고" class="logo-img"></span>
+      <span class="brand-divider"></span>
+      <span class="brand-mark"></span>
+      <span class="brand-name">FOCUS</span>
+    </div>
+    <div class="session-count">
+      <span id="sessionCount">0</span>
+      <span class="session-label">세션 완료</span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="card">
+      <div class="mode-row" id="modeRow">
+        <span class="mode-pill active" data-mode="focus">집중</span>
+        <span class="mode-pill" data-mode="break">휴식</span>
+      </div>
+
+      <div class="timer-wrap">
+        <svg class="ring" viewBox="0 0 300 300">
+          <circle class="ring-track" cx="150" cy="150" r="135"></circle>
+          <circle class="ring-progress" id="ringProgress" cx="150" cy="150" r="135"></circle>
+        </svg>
+        <div class="timer-center">
+          <div class="time-display" id="timeDisplay">15:00</div>
+          <div class="status-text" id="statusText">시작할 준비가 됐어요</div>
+        </div>
+      </div>
+
+      <div class="presets" id="presets">
+        <button class="preset-btn" data-min="15">15분</button>
+        <button class="preset-btn" data-min="30">30분</button>
+        <button class="preset-btn" data-min="45">45분</button>
+        <button class="preset-btn" data-min="60">60분</button>
+      </div>
+
+      <div class="custom-row">
+        <button class="icon-btn" id="minusBtn" aria-label="1분 감소">−</button>
+        <div class="custom-value"><span id="customMinutes">15</span><span class="unit">분</span></div>
+        <button class="icon-btn" id="plusBtn" aria-label="1분 증가">+</button>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn secondary" id="resetBtn">초기화</button>
+        <button class="ctrl-btn primary" id="startBtn">시작</button>
+      </div>
+    </div>
+
+    <p class="hint">타이머가 끝나면 알림음과 함께 브라우저 탭 제목이 업데이트됩니다.</p>
+  </main>
+
+  <audio id="chime" preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
